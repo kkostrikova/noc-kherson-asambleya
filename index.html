@@ -6,213 +6,318 @@
 <title>VI Асамблея Херсонського обласного відділення НОК України</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* Бюлетень: холодний папір, чорнило-ультрамарин, жовтий маркер */
+/* =====================================================================
+   НАЛАШТУВАННЯ — змінюйте лише тут (посилання на форми, дати, контакти)
+   див. також блок CONFIG у <script> внизу сторінки
+   ===================================================================== */
 :root{
-  --paper:#F1F4F8;
-  --sheet:#FFFFFF;
-  --ink:#17237A;
-  --ink-2:#3C4670;
-  --rule:#C3CCDD;
-  --marker:#FFD500;
-  --stamp:#3A3FB0;
+  --ink:#0a1226;
+  --ink-2:#111c38;
+  --ink-3:#18264a;
+  --gold:#d6b46a;
+  --gold-2:#f1dca4;
+  --gold-dim:rgba(214,180,106,.28);
+  --text:#eef1f8;
+  --muted:#ffffff;
+  --blue:#2f6bd8;
+  --yellow:#f5cd34;
+  --radius:22px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{
-  font:400 17px/1.6 Onest,system-ui,sans-serif;
-  color:var(--ink);
-  background:var(--paper);
+  font-family:Manrope,system-ui,sans-serif;
+  background:var(--ink);
+  color:var(--text);
+  line-height:1.55;
   -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
 }
 a{color:inherit}
-:focus-visible{outline:3px solid var(--stamp);outline-offset:3px;border-radius:4px}
 
-.wrap{width:min(1040px,92vw);margin:0 auto}
+/* ---------- фон ---------- */
+.bg{position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(1100px 600px at 85% -10%, rgba(47,107,216,.35), transparent 60%),
+    radial-gradient(900px 500px at -10% 30%, rgba(214,180,106,.16), transparent 60%),
+    radial-gradient(800px 600px at 50% 120%, rgba(47,107,216,.22), transparent 60%),
+    var(--ink);}
+.bg::after{content:"";position:absolute;inset:0;
+  background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
+  background-size:64px 64px;
+  mask-image:radial-gradient(ellipse at 50% 20%,#000 30%,transparent 75%);}
+
+.wrap{width:min(1160px,92vw);margin:0 auto}
 
 /* ---------- шапка ---------- */
-.top{border-bottom:2px solid var(--ink)}
-.top .wrap{display:flex;align-items:center;gap:14px;padding:18px 0}
-.mark{width:44px;height:44px;flex:none;display:grid;place-items:center;
-  border:2px solid var(--ink);border-radius:50%;
-  font:700 13px/1 Unbounded,sans-serif;letter-spacing:.02em}
-.top p{font-size:15px;line-height:1.35;color:var(--ink-2)}
-.top p b{display:block;color:var(--ink);font-weight:600}
-.flag{display:inline-block;width:20px;height:13px;margin-left:6px;vertical-align:-1px;
-  background:linear-gradient(#0057B8 50%,#FFD500 50%);border-radius:2px}
+header{padding:28px 0}
+.brand{display:flex;align-items:center;gap:16px}
+.brand-mark{width:54px;height:54px;border-radius:50%;flex:none;
+  display:grid;place-items:center;
+  background:linear-gradient(145deg,var(--gold-2),var(--gold));
+  color:var(--ink);font-family:"Cormorant Garamond",serif;font-weight:700;font-size:20px;
+  box-shadow:0 0 0 4px rgba(214,180,106,.15)}
+.brand-mark img{width:100%;height:100%;object-fit:contain;border-radius:50%}
+.brand-text small{display:block;color:var(--muted);font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.brand-text b{font-weight:600;font-size:15px}
+.flag{display:inline-flex;width:22px;height:14px;border-radius:2px;overflow:hidden;vertical-align:-2px;margin-left:8px;flex-direction:column}
+.flag i{flex:1;background:var(--blue)}.flag i+i{background:var(--yellow)}
 
-/* ---------- заголовок ---------- */
-.hero{padding:56px 0 44px}
-h1{font:700 clamp(30px,4.4vw,50px)/1.12 Unbounded,sans-serif;letter-spacing:-.01em;max-width:17em}
-.hero .sub{margin-top:18px;font-size:19px;color:var(--ink-2)}
-.hero .sub strong{color:var(--ink);font-weight:600}
+/* ---------- герой ---------- */
+.hero{padding:70px 0 40px;text-align:center}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;
+  padding:8px 18px;border:1px solid var(--gold-dim);border-radius:999px;
+  color:var(--gold-2);font-size:13px;letter-spacing:.16em;text-transform:uppercase;
+  background:rgba(214,180,106,.06)}
+.eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px var(--gold)}
+h1{font-family:"Cormorant Garamond",serif;font-weight:600;
+  font-size:clamp(44px,7.4vw,96px);line-height:.98;letter-spacing:-.01em;
+  margin:28px auto 22px;max-width:14ch}
+h1 em{font-style:italic;
+  background:linear-gradient(100deg,var(--gold-2),var(--gold) 55%,#b8913f);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{max-width:640px;margin:0 auto;color:var(--muted);font-weight:500;font-size:clamp(16px,1.6vw,19px)}
+.meta{display:flex;justify-content:center;flex-wrap:wrap;gap:14px;margin-top:38px}
+.chip{display:flex;align-items:center;gap:12px;padding:14px 20px;border-radius:16px;
+  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);text-align:left}
+.chip svg{flex:none;color:var(--gold)}
+.chip small{display:block;color:var(--muted);font-size:13px;font-weight:500}
+.chip b{font-weight:600}
 
+/* ---------- лінія-розділювач ---------- */
+.rule{display:flex;align-items:center;gap:18px;margin:70px 0 34px;color:var(--gold);
+  font-size:13px;letter-spacing:.2em;text-transform:uppercase}
+.rule::before,.rule::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold-dim),transparent)}
 
-/* ---------- бюлетень ---------- */
-.ballot{background:var(--sheet);border:2px solid var(--ink);border-radius:6px;
-  box-shadow:8px 8px 0 var(--ink)}
-.ballot-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;
-  padding:22px 32px;border-bottom:2px solid var(--ink)}
-.ballot-head h2{font:700 22px/1.2 Unbounded,sans-serif}
-.ballot-head p{color:var(--ink-2);font-size:15px}
-.ballot-head p strong{color:var(--ink)}
+/* ---------- картки форм ---------- */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+/* компактний верх, щоб реєстрацію було видно одразу */
+.hero{padding:26px 0 0}
+.hero h1{font-size:clamp(30px,4vw,52px);line-height:1.12;max-width:28ch;margin:18px auto 12px;color:#fff}
+.hero .lead{font-size:18px;color:#fff}
+.rule.first{margin:30px 0 22px}
+.meta{margin:0 0 28px}
+.card.wide{flex-direction:row;align-items:center;gap:40px;padding:40px 44px;
+  border-color:var(--gold-dim);
+  background:linear-gradient(120deg,rgba(214,180,106,.13),rgba(255,255,255,.03) 55%,rgba(47,107,216,.10))}
+.wide-text{flex:1}
+.wide-text h3{font-size:36px}
+.wide-text ul{grid-template-columns:1fr 1fr;margin-bottom:0}
+.wide-cta{flex:none;width:260px;display:flex;flex-direction:column;align-items:center;gap:22px}
+.wide-cta .btn{margin-top:0}
+.icon.big{width:88px;height:88px;border-radius:24px;margin:0}
+.badge{display:inline-block;margin-bottom:14px;padding:5px 12px;border-radius:999px;
+  background:var(--gold);color:var(--ink);font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.card{position:relative;display:flex;flex-direction:column;
+  padding:34px 30px 30px;border-radius:var(--radius);
+  background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.015));
+  border:1px solid rgba(255,255,255,.09);
+  transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .35s,box-shadow .35s;
+  overflow:hidden;isolation:isolate}
+.card::before{content:"";position:absolute;inset:-1px;border-radius:inherit;z-index:-1;
+  background:radial-gradient(500px 220px at var(--mx,50%) -10%,rgba(214,180,106,.22),transparent 60%);
+  opacity:0;transition:opacity .35s}
+.card:hover{transform:translateY(-6px);border-color:var(--gold-dim);box-shadow:0 30px 60px -30px rgba(0,0,0,.8)}
+.card:hover::before{opacity:1}
+.num{position:absolute;top:18px;right:24px;font-family:"Cormorant Garamond",serif;
+  font-size:64px;line-height:1;color:rgba(214,180,106,.14);font-weight:700}
+.icon{width:58px;height:58px;border-radius:16px;display:grid;place-items:center;
+  background:linear-gradient(145deg,rgba(214,180,106,.25),rgba(214,180,106,.05));
+  border:1px solid var(--gold-dim);color:var(--gold-2);margin-bottom:24px}
+.card h3{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:30px;line-height:1.08;margin-bottom:12px}
+.card p{color:var(--muted);font-size:16px;font-weight:500;line-height:1.55}
+.card ul{list-style:none;margin:20px 0 28px;display:grid;gap:9px}
+.card li{display:flex;gap:10px;font-size:15px;font-weight:500;color:#fff}
+.card li::before{content:"";flex:none;width:6px;height:6px;margin-top:8px;border-radius:50%;background:var(--gold)}
+.btn{margin-top:auto;display:flex;align-items:center;justify-content:center;gap:10px;
+  width:100%;padding:17px 22px;border:0;border-radius:14px;cursor:pointer;
+  font:600 15px/1 Manrope,sans-serif;letter-spacing:.02em;color:var(--ink);
+  background:linear-gradient(100deg,var(--gold-2),var(--gold));
+  box-shadow:0 10px 30px -12px rgba(214,180,106,.7);
+  transition:transform .2s,box-shadow .2s,filter .2s}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.06);box-shadow:0 16px 36px -12px rgba(214,180,106,.85)}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn svg{transition:transform .2s}.btn:hover svg{transform:translateX(4px)}
 
-.row{display:grid;grid-template-columns:auto 1fr auto;gap:26px;align-items:start;
-  padding:30px 32px;border-top:2px dashed var(--rule)}
-.row:first-of-type{border-top:0}
-.box{width:34px;height:34px;margin-top:4px;border:2.5px solid var(--ink);border-radius:3px;
-  display:grid;place-items:center}
-.box svg{width:22px;height:22px;stroke:var(--stamp);stroke-width:3.2;fill:none;
-  stroke-dasharray:30;stroke-dashoffset:30;transition:stroke-dashoffset .35s ease}
-.row.done .box svg{stroke-dashoffset:0}
-.row h3{font:700 21px/1.25 Unbounded,sans-serif}
-.row p{margin-top:8px;color:var(--ink-2);max-width:60ch}
-.row .what{margin-top:10px;font-size:15px;color:var(--ink-2)}
-.row .what b{color:var(--ink);font-weight:600}
+/* ---------- кроки ---------- */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:s}
+.step{padding:24px;border-radius:18px;border:1px dashed rgba(214,180,106,.25);background:rgba(10,18,38,.5)}
+.step::before{counter-increment:s;content:"0" counter(s);display:block;
+  font-family:"Cormorant Garamond",serif;font-size:34px;color:var(--gold);margin-bottom:6px}
+.step b{display:block;margin-bottom:6px}
+.step span{color:var(--muted);font-size:15px;font-weight:500}
 
-/* реєстрація — виділена маркером */
-.row.first{background:linear-gradient(transparent 0,transparent 100%);position:relative}
-.row.first h3 span{background:linear-gradient(transparent 52%,var(--marker) 52%,var(--marker) 92%,transparent 92%);
-  padding:0 4px;margin:0 -4px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-.row.first .note{display:inline-block;margin-top:12px;font-size:14px;font-weight:600;
-  padding:4px 10px;border:1.5px solid var(--ink);border-radius:999px}
+/* ---------- примітка ---------- */
+.note{margin-top:26px;padding:22px 26px;border-radius:18px;
+  background:rgba(47,107,216,.10);border:1px solid rgba(47,107,216,.3);
+  color:#fff;font-size:15px;font-weight:500;display:flex;gap:14px}
+.note svg{flex:none;color:#8fb2ff;margin-top:2px}
 
-.btn{align-self:center;white-space:nowrap;cursor:pointer;
-  font:600 16px/1 Onest,sans-serif;color:#fff;background:var(--ink);
-  border:2px solid var(--ink);border-radius:6px;padding:15px 22px;
-  box-shadow:4px 4px 0 var(--marker);transition:transform .15s,box-shadow .15s}
-.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--marker)}
-.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--marker)}
-.row.first .btn{background:var(--marker);color:var(--ink);box-shadow:4px 4px 0 var(--ink)}
-.row.first .btn:hover{box-shadow:6px 6px 0 var(--ink)}
-
-/* ---------- як подати ---------- */
-.how{display:grid;grid-template-columns:240px 1fr;gap:40px;padding:72px 0 0}
-.how h2{font:700 22px/1.25 Unbounded,sans-serif}
-.how ol{list-style:none;counter-reset:n;display:grid;gap:18px}
-.how li{counter-increment:n;position:relative;padding-left:52px;max-width:62ch}
-.how li::before{content:counter(n);position:absolute;left:0;top:2px;font:700 22px/1 Unbounded,sans-serif;color:var(--stamp)}
-.how li b{font-weight:600;color:var(--ink)}
-.how li span{color:var(--ink-2)}
-.fine{margin-top:28px;padding:18px 22px;border-left:4px solid var(--marker);background:var(--sheet);
-  font-size:15px;color:var(--ink-2)}
-
-footer{margin-top:80px;border-top:2px solid var(--ink)}
-footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:22px 0 40px;
-  font-size:15px;color:var(--ink-2)}
-footer a{color:var(--ink);font-weight:600}
+footer{margin:90px 0 0;padding:34px 0 46px;border-top:1px solid rgba(255,255,255,.07);
+  color:var(--muted);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer a{color:var(--gold-2);text-decoration:none}
 
 /* ---------- вікно з формою ---------- */
 .modal{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:3vh 3vw}
 .modal.open{display:flex}
-.backdrop{position:absolute;inset:0;background:rgba(23,35,122,.55)}
+.backdrop{position:absolute;inset:0;background:rgba(4,8,20,.78);backdrop-filter:blur(8px);animation:fade .3s}
 .sheet{position:relative;width:min(860px,100%);height:min(92vh,1000px);display:flex;flex-direction:column;
-  background:var(--sheet);border:2px solid var(--ink);border-radius:6px;overflow:hidden;
-  box-shadow:8px 8px 0 var(--ink);animation:open .25s ease-out}
-@keyframes open{from{opacity:0;transform:translateY(14px)}}
-.sheet-head{display:flex;align-items:center;gap:12px;padding:12px 14px 12px 22px;border-bottom:2px solid var(--ink)}
-.sheet-head h4{flex:1;font:700 17px/1.25 Unbounded,sans-serif}
-.ghost{display:inline-flex;align-items:center;gap:8px;padding:9px 13px;border-radius:6px;
-  border:2px solid var(--ink);background:var(--sheet);color:var(--ink);
-  font:600 14px Onest,sans-serif;cursor:pointer;text-decoration:none}
-.ghost:hover{background:var(--marker)}
+  background:var(--ink-2);border:1px solid var(--gold-dim);border-radius:24px;overflow:hidden;
+  box-shadow:0 40px 120px -20px rgba(0,0,0,.9);animation:rise .4s cubic-bezier(.2,.8,.2,1)}
+.sheet-head{display:flex;align-items:center;gap:14px;padding:16px 18px 16px 24px;border-bottom:1px solid rgba(255,255,255,.08)}
+.sheet-head h4{flex:1;font-family:"Cormorant Garamond",serif;font-size:24px;font-weight:600}
+.ghost{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:10px;
+  border:1px solid rgba(255,255,255,.12);background:transparent;color:var(--text);
+  font:500 13px Manrope,sans-serif;cursor:pointer;text-decoration:none}
+.ghost:hover{border-color:var(--gold-dim);color:var(--gold-2)}
 .close{width:40px;height:40px;padding:0;justify-content:center}
 .sheet iframe{flex:1;width:100%;border:0;background:#fff}
-.empty{flex:1;display:grid;place-items:center;text-align:center;padding:40px;color:var(--ink-2)}
+.empty{flex:1;display:grid;place-items:center;text-align:center;padding:40px;color:var(--muted)}
+.empty b{display:block;color:var(--text);font-size:18px;margin-bottom:8px}
+@keyframes fade{from{opacity:0}}
+@keyframes rise{from{opacity:0;transform:translateY(30px) scale(.98)}}
 
-@media (max-width:820px){
-  .hero{padding:36px 0 32px}
-  .row{grid-template-columns:auto 1fr;padding:26px 20px;gap:16px}
-  .row .btn{grid-column:2;justify-self:start;margin-top:6px}
-  .ballot-head{padding:18px 20px}
-  .how{grid-template-columns:1fr;gap:20px}
-}
-@media (max-width:560px){
-  .modal{padding:0}.sheet{height:100vh;border-radius:0;box-shadow:none}
-  .ghost .t{display:none}
-  .ballot{box-shadow:5px 5px 0 var(--ink)}
-  .ballot-head h2{font-size:19px}
-}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* ---------- поява при прокрутці ---------- */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+@media (max-width:980px){.cards{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}
+  .card.wide{flex-direction:column;align-items:stretch;gap:24px;padding:32px 28px}
+  .wide-cta{width:auto;flex-direction:row}.wide-cta .icon.big{display:none}}
+@media (max-width:560px){.wide-text ul{grid-template-columns:1fr}.wide-text h3{font-size:30px}}
+@media (max-width:560px){.steps{grid-template-columns:1fr}.hero{padding-top:40px}.sheet{height:96vh}.modal{padding:0}.sheet{border-radius:0}
+  .ghost .t{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style>
 </head>
 <body>
+<div class="bg"></div>
 
-<header class="top">
-  <div class="wrap">
-    <!-- Щоб поставити свій логотип: замініть «НОК» на <img src="logo.png" alt="" style="width:100%;border-radius:50%"> -->
-    <div class="mark">НОК</div>
-    <p><b>Херсонське обласне відділення<span class="flag"></span></b>Національного олімпійського комітету України</p>
+<header>
+  <div class="wrap brand">
+    <!-- Щоб поставити свій логотип: покладіть файл logo.png поруч і замініть «НОК» на <img src="logo.png" alt=""> -->
+    <div class="brand-mark">НОК</div>
+    <div class="brand-text">
+      <small>Національний олімпійський комітет України</small>
+      <b>Херсонське обласне відділення<span class="flag"><i></i><i></i></span></b>
+    </div>
   </div>
 </header>
 
 <main class="wrap">
   <section class="hero">
-    <div>
-      <h1>VI Асамблея Херсонського обласного відділення НОК України</h1>
-      <p class="sub">Звітно-виборна. Відбудеться <strong id="assembly">—</strong>, заявки приймаємо до <strong id="deadline">—</strong>.</p>
-    </div>
+    <span class="eyebrow reveal">Звітно-виборна · 23 грудня 2026</span>
+    <h1 class="reveal">VI Асамблея Херсонського обласного відділення НОК України</h1>
+    <p class="lead reveal">Спершу діючі члени відділення проходять реєстрацію, далі — подання кандидатів і відзнак.</p>
   </section>
 
-  <section class="ballot" aria-labelledby="ballot-title">
-    <div class="ballot-head">
-      <h2 id="ballot-title">Форми для Асамблеї</h2>
-      <p>Спершу реєструються <strong>діючі члени</strong>, потім — подання.</p>
-    </div>
+  <div class="rule first reveal">Діючі члени відділення</div>
 
-    <div class="row first" id="registration" data-form="members">
-      <div class="box"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6"/></svg></div>
-      <div>
-        <h3><span>Реєстрація діючих членів відділення</span></h3>
-        <p>Кожен діючий член відділення підтверджує свої дані перед Асамблеєю.</p>
-        <p class="what">Знадобиться: <b>ПІБ і контакти, кого представляєте, посада, чи будете на Асамблеї.</b></p>      </div>
-      <button class="btn" type="button">Зареєструватися</button>
-    </div>
-
-    <div class="row" data-form="membership">
-      <div class="box"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6"/></svg></div>
-      <div>
-        <h3>Кандидати у члени відділення</h3>
-        <p>Федерація олімпійського виду спорту подає 2 кандидатів, інші суб'єкти олімпійського руху — по 1. Кандидати у члени відділення повинні займати посаду у керівному або виконавчому органі суб'єктів олімпійського руху. Також можуть бути кандидати з категорії окремих громадян, що сприяють розвитку олімпійського руху.</p>
-        <p class="what">Знадобиться: <b>рішення керівного органу (PDF або фото).</b></p>
+  <section id="registration">
+    <article class="card wide reveal" data-form="members">
+      <div class="wide-text">
+        <span class="badge">Спочатку</span>
+        <h3>Реєстрація діючих членів відділення</h3>
+        <p>Перед Асамблеєю просимо кожного діючого члена Херсонського обласного відділення НОК України підтвердити свої дані. Реєстрація проходить окремо й передує всім іншим поданням.</p>
+        <ul>
+          <li>ПІБ і контакти</li>
+          <li>Кого представляєте у відділенні</li>
+          <li>Посада в суб'єкті олімпійського руху</li>
+          <li>Участь в Асамблеї 23 грудня</li>
+        </ul>
       </div>
-      <button class="btn" type="button">Подати кандидатів</button>
-    </div>
-
-    <div class="row" data-form="chairman">
-      <div class="box"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6"/></svg></div>
-      <div>
-        <h3>Кандидат на посаду Голови</h3>
-        <p>Кандидата висуває суб'єкт олімпійського руху з числа членів звітно-виборної Асамблеї.</p>
-        <p class="what">Знадобиться: <b>рішення керівного органу про висунення, біографія кандидата.</b></p>
+      <div class="wide-cta">
+        <div class="icon big">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="4" y="3.5" width="16" height="17" rx="2.5"/><path d="M8 8.5h8M8 12h8M8 15.5h5"/><path d="m14.5 16.5 1.5 1.5 3-3"/></svg>
+        </div>
+        <button class="btn" type="button">Зареєструватися
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
       </div>
-      <button class="btn" type="button">Висунути кандидата</button>
-    </div>
-
-    <div class="row" data-form="award">
-      <div class="box"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6"/></svg></div>
-      <div>
-        <h3>Подання на подяку</h3>
-        <p>Відзначте спортсмена, тренера, суддю чи організатора подякою обласного відділення або НОК України.</p>
-        <p class="what">Знадобиться: <b>клопотання організації (PDF або фото).</b></p>
-      </div>
-      <button class="btn" type="button">Подати на подяку</button>
-    </div>
+    </article>
   </section>
 
-  <section class="how">
-    <h2>Як подати кандидатів</h2>
-    <div>
-      <ol>
-        <li><b>Рішення керівного органу.</b> <span>Суб'єкт олімпійського руху ухвалює рішення щодо кандидатів і готує витяг із протоколу.</span></li>
-        <li><b>Форма.</b> <span>Натисніть потрібну кнопку в бюлетені — форма відкриється тут же.</span></li>
-        <li><b>Файл.</b> <span>Прикріпіть скан рішення у PDF або фото.</span></li>
-        <li><b>Розгляд.</b> <span>Подання розглядає виконком відділення, кандидатури виносять на Асамблею.</span></li>
-      </ol>
-      <p class="fine">Подання здійснюються відповідно до Положення про Херсонське обласне відділення НОК України. Для завантаження файлу Google попросить увійти в обліковий запис Google. Якщо форма не відкривається у вікні, натисніть «Відкрити в новій вкладці».</p>
+  <div class="rule reveal">Подання</div>
+
+  <div class="meta reveal">
+    <div class="chip">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></svg>
+      <div><small>Прийом заявок до</small><b id="deadline">—</b></div>
     </div>
+    <div class="chip">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+      <div><small>Дата Асамблеї</small><b id="assembly">—</b></div>
+    </div>
+  </div>
+
+  <section class="cards">
+    <article class="card reveal" data-form="membership">
+      <span class="num">I</span>
+      <div class="icon">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="9" cy="8" r="3.2"/><path d="M3 19.5c.6-3.3 3-5.3 6-5.3s5.4 2 6 5.3"/><circle cx="17" cy="9" r="2.4"/><path d="M16.5 14.3c2.4.3 4 2 4.5 4.7"/></svg>
+      </div>
+      <h3>Кандидати у члени відділення</h3>
+      <p>Федерація олімпійського виду спорту подає 2 кандидатів, інші суб'єкти олімпійського руху — по 1. Кандидати у члени відділення повинні займати посаду у керівному або виконавчому органі суб'єктів олімпійського руху.</p>
+      <ul>
+        <li>Тип і назва суб'єкта олімпійського руху</li>
+        <li>ПІБ кандидатів та їхні посади в керівному чи виконавчому органі</li>
+        <li>Окремі громадяни, що сприяють олімпійському руху</li>
+        <li>Рішення керівного органу (файл)</li>
+      </ul>
+      <button class="btn" type="button">Подати кандидатів
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    </article>
+
+    <article class="card reveal" data-form="chairman">
+      <span class="num">II</span>
+      <div class="icon">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m12 3 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9L12 3Z"/></svg>
+      </div>
+      <h3>Кандидат на посаду Голови</h3>
+      <p>Кандидата висуває суб'єкт олімпійського руху з числа членів звітно-виборної Асамблеї.</p>
+      <ul>
+        <li>Суб'єкт олімпійського руху, що висуває</li>
+        <li>ПІБ та контакти кандидата</li>
+        <li>Коротка біографія і програма</li>
+        <li>Рішення керівного органу (файл)</li>
+      </ul>
+      <button class="btn" type="button">Висунути кандидата
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    </article>
+
+    <article class="card reveal" data-form="award">
+      <span class="num">III</span>
+      <div class="icon">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="9" r="5.5"/><path d="m8.5 13.3-1.8 7.2L12 18l5.3 2.5-1.8-7.2"/><path d="m12 6.3.9 1.8 2 .3-1.5 1.4.4 2-1.8-1-1.8 1 .4-2-1.5-1.4 2-.3.9-1.8Z"/></svg>
+      </div>
+      <h3>Подання на подяку</h3>
+      <p>Відзначте тренера, спортсмена, суддю чи організатора подякою відділення або НОК України.</p>
+      <ul>
+        <li>Подяка обласного відділення або НОК України</li>
+        <li>Кого відзначаємо та за що</li>
+        <li>Досягнення і заслуги</li>
+        <li>Клопотання федерації (файл)</li>
+      </ul>
+      <button class="btn" type="button">Подати на подяку
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    </article>
   </section>
+
+  <div class="rule reveal">Як це працює</div>
+
+  <section class="steps">
+    <div class="step reveal"><b>Засідання керівного органу</b><span>Суб'єкт олімпійського руху ухвалює рішення щодо кандидатів і оформлює витяг із протоколу.</span></div>
+    <div class="step reveal"><b>Обираєте форму</b><span>Натисніть потрібну кнопку вище, і форма відкриється тут же.</span></div>
+    <div class="step reveal"><b>Заповнюєте й прикріплюєте</b><span>Дані кандидатів і скан рішення у PDF або фото.</span></div>
+    <div class="step reveal"><b>Розгляд відділенням</b><span>Подання розглядає виконком відділення, кандидатури виносять на Асамблею.</span></div>
+  </section>
+
+  <div class="note reveal">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.5"/></svg>
+    <div>Подання здійснюються відповідно до Положення про Херсонське обласне відділення НОК України. Для завантаження файлу Google попросить увійти в обліковий запис Google. Якщо форма не відкривається у вікні, натисніть «Відкрити в новій вкладці».</div>
+  </div>
 </main>
 
 <footer>
@@ -222,6 +327,7 @@ footer a{color:var(--ink);font-weight:600}
   </div>
 </footer>
 
+<!-- вікно з Google-формою -->
 <div class="modal" id="modal" aria-hidden="true">
   <div class="backdrop" data-close></div>
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="modal-title">
@@ -231,7 +337,7 @@ footer a{color:var(--ink);font-weight:600}
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>
         <span class="t">Відкрити в новій вкладці</span></a>
       <button class="ghost close" type="button" data-close aria-label="Закрити">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     </div>
     <div id="frame-slot" style="flex:1;display:flex"></div>
   </div>
@@ -239,14 +345,16 @@ footer a{color:var(--ink);font-weight:600}
 
 <script>
 /* =====================================================================
-   CONFIG — посилання на Google-форми, дати й контакт
+   CONFIG — вставте сюди посилання на ваші Google-форми.
+   Посилання беріть з Google Forms: «Надіслати» → значок посилання 🔗
+   (вигляд https://docs.google.com/forms/d/e/XXXX/viewform).
    ===================================================================== */
 const CONFIG = {
   deadline: "6 грудня 2026",       // кінцева дата прийому заявок
   assembly: "23 грудня 2026",      // дата Асамблеї
-  contact:  "",                    // e-mail або телефон
+  contact:  "",                    // e-mail або телефон, напр. "noc.kherson@gmail.com"
   forms: {
-    membership: { title: "Кандидати у члени відділення", url: "https://docs.google.com/forms/d/e/1FAIpQLSeCEiFQDhFKbrfoyLR53yjLoXHactKqymevKOZIX_FlRvVQOA/viewform" },
+    membership: { title: "Членство у відділенні", url: "https://docs.google.com/forms/d/e/1FAIpQLSeCEiFQDhFKbrfoyLR53yjLoXHactKqymevKOZIX_FlRvVQOA/viewform" },
     chairman:   { title: "Кандидат на посаду Голови", url: "https://docs.google.com/forms/d/e/1FAIpQLSfzP-VpLfXJ2d8Mpjxeg30pBuxRYdZmO7Iu10DrAi_z9-10Og/viewform" },
     award:      { title: "Подання на подяку", url: "https://docs.google.com/forms/d/e/1FAIpQLSfGhudjs1on2LcwXA-qn1Irl_v8VQ2nBXkxmoguQONEPnNHtw/viewform" },
     members:    { title: "Реєстрація діючих членів", url: "https://docs.google.com/forms/d/e/1FAIpQLSfscuylE-_FPX82wxl9SZYnFPsrQMqIDa4lDAH7IIVHCMdxiw/viewform" }
@@ -267,16 +375,21 @@ const slot = document.getElementById('frame-slot');
 const newtab = document.getElementById('newtab');
 let lastFocus = null;
 
-function embedUrl(u){ const url = new URL(u); url.searchParams.set('embedded','true'); return url.toString(); }
+function embedUrl(u){
+  if (!u) return '';
+  const url = new URL(u);
+  url.searchParams.set('embedded','true');
+  return url.toString();
+}
 function openForm(key){
   const f = CONFIG.forms[key];
   lastFocus = document.activeElement;
   document.getElementById('modal-title').textContent = f.title;
   if (f.url){
-    slot.innerHTML = '<iframe src="' + embedUrl(f.url) + '" title="' + f.title + '">Завантаження…</iframe>';
+    slot.innerHTML = '<iframe src="' + embedUrl(f.url) + '" title="' + f.title + '" loading="lazy">Завантаження…</iframe>';
     newtab.href = f.url; newtab.style.display = '';
   } else {
-    slot.innerHTML = '<div class="empty">Форма ще не підключена.</div>';
+    slot.innerHTML = '<div class="empty"><div><b>Форма ще не підключена</b>Додайте посилання на Google-форму в блок CONFIG у файлі index.html.</div></div>';
     newtab.style.display = 'none';
   }
   modal.classList.add('open'); modal.setAttribute('aria-hidden','false');
@@ -288,10 +401,11 @@ function closeForm(){
   document.body.style.overflow = ''; slot.innerHTML = '';
   if (lastFocus) lastFocus.focus();
 }
-document.querySelectorAll('.row').forEach(row => {
-  row.querySelector('.btn').addEventListener('click', () => {
-    row.classList.add('done');            // позначка в квадратику, як у бюлетені
-    openForm(row.dataset.form);
+document.querySelectorAll('.card').forEach(card => {
+  card.querySelector('.btn').addEventListener('click', () => openForm(card.dataset.form));
+  card.addEventListener('pointermove', e => {
+    const r = card.getBoundingClientRect();
+    card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
   });
 });
 modal.querySelectorAll('[data-close]').forEach(el => el.addEventListener('click', closeForm));
@@ -301,6 +415,11 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && modal.clas
 const openFromHash = () => { if (location.hash === '#registration' && !modal.classList.contains('open')) openForm('members'); };
 openFromHash();
 window.addEventListener('hashchange', openFromHash);
+
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+}), {threshold:.12});
+document.querySelectorAll('.reveal').forEach((el,i) => { el.style.transitionDelay = (i % 4) * 80 + 'ms'; io.observe(el); });
 </script>
 </body>
 </html>
