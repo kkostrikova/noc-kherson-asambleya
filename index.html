@@ -91,9 +91,9 @@ h1{font:700 clamp(30px,4.4vw,50px)/1.12 Unbounded,sans-serif;letter-spacing:-.01
 .how{display:grid;grid-template-columns:240px 1fr;gap:40px;padding:72px 0 0}
 .how h2{font:700 22px/1.25 Unbounded,sans-serif}
 .how ol{list-style:none;counter-reset:n;display:grid;gap:18px}
-.how li{counter-increment:n;display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:baseline}
-.how li::before{content:counter(n);font:700 22px/1 Unbounded,sans-serif;color:var(--stamp)}
-.how li b{font-weight:600}
+.how li{counter-increment:n;position:relative;padding-left:52px;max-width:62ch}
+.how li::before{content:counter(n);position:absolute;left:0;top:2px;font:700 22px/1 Unbounded,sans-serif;color:var(--stamp)}
+.how li b{font-weight:600;color:var(--ink)}
 .how li span{color:var(--ink-2)}
 .fine{margin-top:28px;padding:18px 22px;border-left:4px solid var(--marker);background:var(--sheet);
   font-size:15px;color:var(--ink-2)}
