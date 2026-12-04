@@ -92,7 +92,7 @@ h1 em{font-style:italic;
 .rule::before,.rule::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold-dim),transparent)}
 
 /* ---------- картки форм ---------- */
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
 /* компактний верх, щоб реєстрацію було видно одразу */
 .hero{padding:26px 0 0}
 .hero h1{font-size:clamp(30px,4vw,52px);line-height:1.12;max-width:28ch;margin:18px auto 12px;color:#fff}
@@ -209,9 +209,9 @@ footer a{color:var(--gold-2);text-decoration:none}
 
 <main class="wrap">
   <section class="hero">
-    <span class="eyebrow reveal">Звітно-виборна · 23 грудня 2026</span>
+    <span class="eyebrow reveal">Звітно-виборна · 28 грудня 2026, 14:00</span>
     <h1 class="reveal">VI Асамблея Херсонського обласного відділення НОК України</h1>
-    <p class="lead reveal">Спершу діючі члени відділення проходять реєстрацію, далі — подання кандидатів і відзнак.</p>
+    <p class="lead reveal">Спершу діючі члени відділення проходять реєстрацію, далі — подання кандидатів.</p>
   </section>
 
   <div class="rule first reveal">Діючі члени відділення</div>
@@ -226,7 +226,7 @@ footer a{color:var(--gold-2);text-decoration:none}
           <li>ПІБ і контакти</li>
           <li>Кого представляєте у відділенні</li>
           <li>Посада в суб'єкті олімпійського руху</li>
-          <li>Участь в Асамблеї 23 грудня</li>
+          <li>Участь в Асамблеї 28 грудня</li>
         </ul>
       </div>
       <div class="wide-cta">
@@ -286,23 +286,6 @@ footer a{color:var(--gold-2);text-decoration:none}
       <button class="btn" type="button">Висунути кандидата
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
     </article>
-
-    <article class="card reveal" data-form="award">
-      <span class="num">III</span>
-      <div class="icon">
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="9" r="5.5"/><path d="m8.5 13.3-1.8 7.2L12 18l5.3 2.5-1.8-7.2"/><path d="m12 6.3.9 1.8 2 .3-1.5 1.4.4 2-1.8-1-1.8 1 .4-2-1.5-1.4 2-.3.9-1.8Z"/></svg>
-      </div>
-      <h3>Подання на подяку</h3>
-      <p>Відзначте тренера, спортсмена, суддю чи організатора подякою відділення або НОК України.</p>
-      <ul>
-        <li>Подяка обласного відділення або НОК України</li>
-        <li>Кого відзначаємо та за що</li>
-        <li>Досягнення і заслуги</li>
-        <li>Клопотання федерації (файл)</li>
-      </ul>
-      <button class="btn" type="button">Подати на подяку
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-    </article>
   </section>
 
   <div class="rule reveal">Як це працює</div>
@@ -351,7 +334,7 @@ footer a{color:var(--gold-2);text-decoration:none}
    ===================================================================== */
 const CONFIG = {
   deadline: "6 грудня 2026",       // кінцева дата прийому заявок
-  assembly: "23 грудня 2026",      // дата Асамблеї
+  assembly: "28 грудня 2026, 14:00",      // дата Асамблеї
   contact:  "",                    // e-mail або телефон, напр. "noc.kherson@gmail.com"
   forms: {
     membership: { title: "Членство у відділенні", url: "https://docs.google.com/forms/d/e/1FAIpQLSeCEiFQDhFKbrfoyLR53yjLoXHactKqymevKOZIX_FlRvVQOA/viewform" },
