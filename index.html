@@ -349,8 +349,8 @@ document.getElementById('assembly').textContent = CONFIG.assembly;
 // після завершення прийому заявок кнопки подання кандидатів вимикаються
 const CLOSE_AT = new Date('2026-12-14T00:00:00+02:00');
 if (new Date() >= CLOSE_AT){
-  document.querySelectorAll('[data-form="membership"] .btn, [data-form="chairman"] .btn').forEach(b => {
-    b.disabled = true; b.textContent = 'Прийом заявок завершено';
+  document.querySelectorAll('[data-form="membership"] .btn, [data-form="chairman"] .btn, [data-form="members"] .btn').forEach(b => {
+    b.disabled = true; b.textContent = b.closest('[data-form="members"]') ? 'Реєстрацію завершено' : 'Прийом заявок завершено';
     b.style.cssText = 'background:rgba(255,255,255,.12);color:#fff;box-shadow:none;cursor:not-allowed';
   });
   document.getElementById('deadline').closest('.chip').querySelector('small').textContent = 'Прийом заявок завершено';
@@ -404,7 +404,7 @@ modal.querySelectorAll('[data-close]').forEach(el => el.addEventListener('click'
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && modal.classList.contains('open')) closeForm(); });
 
 // пряме посилання на реєстрацію: .../#registration одразу відкриває форму
-const openFromHash = () => { if (location.hash === '#registration' && !modal.classList.contains('open')) openForm('members'); };
+const openFromHash = () => { if (location.hash === '#registration' && new Date() < CLOSE_AT && !modal.classList.contains('open')) openForm('members'); };
 openFromHash();
 window.addEventListener('hashchange', openFromHash);
 
