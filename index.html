@@ -333,7 +333,7 @@ footer a{color:var(--gold-2);text-decoration:none}
    (вигляд https://docs.google.com/forms/d/e/XXXX/viewform).
    ===================================================================== */
 const CONFIG = {
-  deadline: "13 грудня 2026 включно",       // кінцева дата прийому заявок
+  deadline: "14 грудня 2026",       // кінцева дата прийому заявок
   assembly: "28 грудня 2026, 14:00",      // дата Асамблеї
   contact:  "",                    // e-mail або телефон, напр. "noc.kherson@gmail.com"
   forms: {
@@ -346,6 +346,15 @@ const CONFIG = {
 
 document.getElementById('deadline').textContent = CONFIG.deadline;
 document.getElementById('assembly').textContent = CONFIG.assembly;
+// після завершення прийому заявок кнопки подання кандидатів вимикаються
+const CLOSE_AT = new Date('2026-12-14T00:00:00+02:00');
+if (new Date() >= CLOSE_AT){
+  document.querySelectorAll('[data-form="membership"] .btn, [data-form="chairman"] .btn').forEach(b => {
+    b.disabled = true; b.textContent = 'Прийом заявок завершено';
+    b.style.cssText = 'background:rgba(255,255,255,.12);color:#fff;box-shadow:none;cursor:not-allowed';
+  });
+  document.getElementById('deadline').closest('.chip').querySelector('small').textContent = 'Прийом заявок завершено';
+}
 document.getElementById('year').textContent = new Date().getFullYear();
 const c = document.getElementById('contact');
 if (CONFIG.contact){
